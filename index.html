@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CELAT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F2ED;--ink:#141414;--mute:#6E6A62;--line:#DCD7CC;--tile:#0B0B0B;--blue:#1D3FA8;--night:#121212;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.65 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-weight:500;margin:0;letter-spacing:-.015em;line-height:1.15}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.lbl{font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 26px;font:500 12px/1 "Inter Tight",sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer;border-radius:0}
+.btn.fill{background:var(--ink);color:var(--bg)}
+.btn:hover{opacity:.85}
+.btn:focus-visible,a:focus-visible,input:focus-visible,button:focus-visible,.rail:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.logo-dark{filter:invert(1)}
+section{border-top:1px solid var(--line)}
+
+/* bar + header */
+.bar{background:var(--ink);color:#E9E6DF;text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:9px 16px}
+header{position:sticky;top:0;z-index:10;background:rgba(244,242,237,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+header img{height:15px;width:auto}
+nav{display:flex;gap:22px}
+nav a{text-decoration:none;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:12px 0}
+
+/* hero */
+.hero{border-top:0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);min-height:calc(100svh - 92px)}
+.hero .pic{background:var(--tile);display:grid;place-items:center;padding:24px}
+.hero .pic img{width:100%;max-width:620px}
+.hero .txt{display:flex;flex-direction:column;justify-content:center;padding:48px clamp(24px,5vw,72px);gap:18px}
+.hero h1{font-size:clamp(26px,3vw,38px)}
+.hero p{color:var(--mute);max-width:34ch;font-size:15px}
+.dots{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute)}
+.dots i{width:14px;height:14px;border-radius:50%;border:1px solid var(--line)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+
+/* drop */
+.blk{padding:64px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}
+.head h2{font-size:clamp(20px,2.2vw,26px);margin-top:8px}
+.arrows{display:flex;gap:6px}
+.arrows button{width:44px;height:44px;border:1px solid var(--line);background:none;color:var(--ink);font-size:16px;cursor:pointer}
+.arrows button:hover{border-color:var(--ink)}
+.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail figure{flex:0 0 min(72%,300px);scroll-snap-align:start;margin:0}
+.rail img{aspect-ratio:4/5;object-fit:contain;width:100%;background:var(--tile);padding:22px}
+figcaption{font-size:12px;color:var(--mute);padding-top:10px;display:flex;justify-content:space-between;gap:8px}
+figcaption b{font-weight:500;color:var(--ink)}
+
+.spec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
+.spec h3{font-size:22px;margin:8px 0 6px}
+.spec .sub{color:var(--mute);margin-bottom:22px}
+.spec .price{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:22px;font-size:13px}
+.spec .price span{color:var(--mute)}
+.spec ul{margin:0;padding:0;list-style:none}
+.spec li{padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
+.spec li:first-child{border-top:1px solid var(--line)}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 10px;margin-top:22px}
+.grid figure{margin:0}
+.grid img{width:100%;aspect-ratio:716/800;object-fit:cover;background:var(--tile)}
+
+/* craft */
+.craft .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:22px}
+.craft .two img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--tile)}
+.craft .copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end}
+.craft h2{font-size:clamp(20px,2.2vw,26px);margin-top:8px}
+.craft p{color:var(--mute);max-width:48ch}
+
+/* story */
+.story .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.story .mark{background:var(--tile);aspect-ratio:1;display:grid;place-items:center}
+.story .mark img{width:46%}
+.story h2{font-size:clamp(20px,2.2vw,26px);margin:8px 0 16px}
+.story p{color:var(--mute);max-width:52ch;margin-bottom:12px;font-size:15px}
+.name{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
+.name .lbl{display:block;margin-bottom:4px}
+
+/* info */
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:22px}
+.col h3{font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.col dl,.care{margin:0;padding:0;list-style:none}
+.col dl div,.care li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+.col dt{color:var(--mute)}
+.col dd{margin:0;text-align:right}
+.care li{justify-content:flex-start;align-items:center;gap:12px}
+.care svg{flex:none;width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.3}
+.note{font-size:12px;color:var(--mute);margin-top:12px}
+
+/* join */
+.join{background:var(--bg)}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;padding-top:72px;padding-bottom:72px}
+.join h2{font-size:clamp(22px,2.6vw,30px);margin:8px 0 12px}
+.join p{color:var(--mute);max-width:40ch}
+.join .lbl{display:block;margin-bottom:10px}
+.formkit-form{max-width:none;margin:0}
+.formkit-form [data-style=clean]{width:100%}
+.formkit-alert{list-style:none;margin:0 0 12px;padding:12px 14px;font-size:13px;border:1px solid var(--ink);text-align:left}
+.formkit-alert:empty{display:none}
+.formkit-alert-error{border-color:#B3261E;color:#B3261E}
+.formkit-alert-success{background:var(--ink);color:var(--bg)}
+.formkit-fields{display:flex;gap:0;flex-wrap:nowrap}
+.formkit-field{flex:1 1 auto}
+.formkit-input{width:100%;min-height:48px;border:1px solid var(--ink);border-right:0;border-radius:0;background:#fff;color:var(--ink);font:16px "Inter Tight",sans-serif;padding:0 14px;-webkit-appearance:none;appearance:none}
+.formkit-input::placeholder{color:#9A958B}
+.formkit-input:focus{outline:2px solid var(--blue);outline-offset:-2px}
+.formkit-submit{position:relative;flex:none;min-height:48px;padding:0 24px;border:1px solid var(--ink);border-radius:0;background:var(--ink);color:var(--bg);font:500 12px/1 "Inter Tight",sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.formkit-submit:hover{opacity:.85}
+.formkit-submit:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.formkit-spinner{display:none}
+.formkit-submit[data-active] span{opacity:.5}
+.formkit-powered-by-convertkit-container{margin-top:14px}
+.formkit-powered-by-convertkit{font-size:11px;color:var(--mute);text-decoration:none;letter-spacing:.04em}
+.formkit-powered-by-convertkit:hover{color:var(--ink)}
+.fine{font-size:12px;color:var(--mute);margin-top:12px}
+.msg{font-size:13px;min-height:0;color:#B3261E;margin-top:10px}
+.msg:empty{display:none}
+
+/* footer */
+footer{padding:48px 0 32px;font-size:12px;color:var(--mute)}
+footer .top{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+footer .soc{display:flex;gap:24px}
+footer .soc a{text-decoration:none;letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:var(--ink);padding:10px 0}
+footer .big img{width:100%;opacity:.9}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+
+@media(min-width:821px){body{font-size:15px}}
+@media(max-width:820px){
+ .hero{grid-template-columns:minmax(0,1fr);min-height:0}
+ .hero .pic{padding:12px 12px 4px}
+ .hero .pic img{max-width:420px}
+ .hero .txt{padding:28px 20px 40px;gap:14px}
+ .blk{padding:48px 0}
+ .spec,.craft .copy,.story .wrap,.join .wrap,.cols{grid-template-columns:minmax(0,1fr)}
+ .spec{gap:28px;margin-top:40px;padding-top:32px}
+ .craft .copy{gap:10px}
+ .story .wrap{gap:28px}
+ .story .mark{max-width:280px}
+ .cols{gap:32px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 8px}
+ .join .wrap{gap:28px;padding-top:56px;padding-bottom:56px}
+ .formkit-submit{padding:0 18px}
+ nav{gap:18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="bar">Drop 001 arrives October 2027. Join the list for early access.</div>
+
+<header>
+ <div class="wrap">
+  <a href="#top" aria-label="CELAT home"><img class="logo-dark" src="img/logo-long.png" alt="CELAT"></a>
+  <nav><a href="#drop">Drop</a><a href="#info">Info</a><a href="#join">Join</a></nav>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="pic"><img src="img/hero.jpg" alt="CELAT slouchy beanie in royal blue and black jacquard with a black cuff"></div>
+ <div class="txt">
+  <span class="lbl">Drop 001 &middot; October 2027</span>
+  <h1>Slouchy Beanie</h1>
+  <div class="dots"><i style="background:#1D3FA8"></i><i style="background:#1A1A1A"></i>Royal blue / black</div>
+  <p>Two-colour jacquard knit with a fold-over ribbed cuff. Get your own.</p>
+  <div class="cta"><a class="btn fill" href="#join">Join the list</a><a class="btn" href="#drop">View details</a></div>
+ </div>
+</section>
+
+<section class="blk" id="drop">
+ <div class="wrap">
+  <div class="head">
+   <div><span class="lbl">Drop 001</span><h2>Every angle</h2></div>
+   <div class="arrows"><button type="button" id="prev" aria-label="Previous view">&larr;</button><button type="button" id="next" aria-label="Next view">&rarr;</button></div>
+  </div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Beanie views"></div>
+
+  <div class="spec">
+   <div>
+    <span class="lbl">The piece</span>
+    <h3>Slouchy Beanie</h3>
+    <p class="sub">Royal blue / black. One size. Unisex.</p>
+    <div class="price"><b>October 2027</b><span>Price at launch, list members hear first</span></div>
+    <a class="btn fill" href="#join">Notify me</a>
+   </div>
+   <ul>
+    <li>Jacquard pattern knitted in, not printed</li>
+    <li>Double-layer knit for warmth</li>
+    <li>Slouchy fit with a fold-over ribbed cuff</li>
+    <li>CELAT wordmark on the cuff</li>
+    <li>100% acrylic</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="blk">
+ <div class="wrap">
+  <span class="lbl">In development</span>
+  <h2 style="font-size:clamp(20px,2.2vw,26px);margin-top:8px">Upcoming colourways</h2>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section class="blk craft">
+ <div class="wrap">
+  <div class="copy">
+   <div><span class="lbl">Craft</span><h2>The pattern is the knit</h2></div>
+   <p>Royal blue and black are worked together on the machine, so the pattern sits inside the fabric. It won't crack, peel or fade like a print.</p>
+  </div>
+  <div class="two">
+   <img src="img/pattern.jpg" alt="Close-up of the royal blue and black jacquard knit" loading="lazy">
+   <img src="img/cuff.jpg" alt="Close-up of the CELAT wordmark on the black ribbed cuff" loading="lazy">
+  </div>
+ </div>
+</section>
+
+<section class="blk story" id="story">
+ <div class="wrap">
+  <div class="mark"><img src="img/logo-icon.png" alt="CELAT beanie icon"></div>
+  <div>
+   <span class="lbl">About</span>
+   <h2>One hat, done right</h2>
+   <p>CELAT starts with a single piece: a slouchy knit cut to sit right, in two colours that hold their own. No loud graphics. Just the knit, the cuff and the name.</p>
+   <p>Every drop is small. When it's gone, it's gone.</p>
+   <div class="name"><span class="lbl">The name</span>What CELAT stands for is revealed with the first drop.</div>
+  </div>
+ </div>
+</section>
+
+<section class="blk" id="info">
+ <div class="wrap">
+  <span class="lbl">Details</span>
+  <h2 style="font-size:clamp(20px,2.2vw,26px);margin-top:8px">Size, material, care</h2>
+  <div class="cols">
+   <div class="col">
+    <h3>Size</h3>
+    <dl>
+     <div><dt>Fit</dt><dd>One size, unisex</dd></div>
+     <div><dt>Length</dt><dd>16 in / 41 cm, cuff unfolded</dd></div>
+     <div><dt>Width</dt><dd>8.5 to 9.5 in / 21 to 24 cm, flat</dd></div>
+     <div><dt>Cuff</dt><dd>2.4 in / 6 cm, folded</dd></div>
+    </dl>
+    <p class="note">Stretches to fit most head sizes.</p>
+   </div>
+   <div class="col">
+    <h3>Material</h3>
+    <dl>
+     <div><dt>Fibre</dt><dd>100% acrylic</dd></div>
+     <div><dt>Knit</dt><dd>Double-layer jacquard</dd></div>
+     <div><dt>Colours</dt><dd>Royal blue, black</dd></div>
+     <div><dt>Season</dt><dd>Fall, winter</dd></div>
+    </dl>
+   </div>
+   <div class="col">
+    <h3>Care</h3>
+    <ul class="care" id="care"></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="join" id="join">
+ <div class="wrap">
+  <div>
+   <span class="lbl">Early access</span>
+   <h2>Be first to Drop 001</h2>
+   <p>Drop 001 lands in October 2027 and the first run is small. Leave your email to hear the date and price before anyone else.</p>
+  </div>
+  <div>
+   <label class="lbl" for="email">Email</label>
+   <form id="form" action="https://app.kit.com/forms/10402989/subscriptions" class="seva-form formkit-form" method="post" data-sv-form="10402989" data-uid="dbd7cb9799" data-format="inline" data-version="5" data-options='{"settings":{"after_subscribe":{"action":"message","success_message":"Almost there. Check your email and tap the link to confirm your spot on the list.","redirect_url":""},"analytics":{"google":null,"fathom":null,"facebook":null,"segment":null,"pinterest":null,"sparkloop":null,"googletagmanager":null},"modal":{"trigger":"timer","scroll_percentage":null,"timer":5,"devices":"all","show_once_every":15},"powered_by":{"show":true,"url":"https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic"},"recaptcha":{"enabled":false},"return_visitor":{"action":"show","custom_content":""},"slide_in":{"display_in":"bottom_right","trigger":"timer","scroll_percentage":null,"timer":5,"devices":"all","show_once_every":15},"sticky_bar":{"display_in":"top","trigger":"timer","scroll_percentage":null,"timer":5,"devices":"all","show_once_every":15}},"version":"5"}' min-width="400 500 600 700 800">
+    <div data-style="clean">
+     <ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul>
+     <div data-element="fields" data-stacked="false" class="seva-fields formkit-fields">
+      <div class="formkit-field"><input id="email" class="formkit-input" name="email_address" aria-label="Email Address" placeholder="you@example.com" required type="email" autocomplete="email"></div>
+      <button data-element="submit" class="formkit-submit"><div class="formkit-spinner"><div></div><div></div><div></div></div><span>Join</span></button>
+     </div>
+     <div class="formkit-powered-by-convertkit-container"><a href="https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic" data-element="powered-by" class="formkit-powered-by-convertkit" data-variant="dark" target="_blank" rel="nofollow noopener">Built with Kit</a></div>
+    </div>
+   </form>
+   <p class="msg" id="msg" role="status" aria-live="polite"></p>
+   <p class="fine">We only use your email to tell you about CELAT drops. You'll get one email to confirm.</p>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="top">
+   <span>Slouchy knitwear. Small drops.</span>
+   <div class="soc">
+    <a href="https://www.instagram.com/wearcelat/" rel="noopener">Instagram @wearcelat</a>
+   </div>
+  </div>
+  <div class="big"><img class="logo-dark" src="img/logo-long.png" alt="CELAT"></div>
+  <div class="base"><span>&copy; 2026 CELAT</span><span>@wearcelat</span></div>
+ </div>
+</footer>
+
+<script>
+{
+const views=[['front','Front'],['side-left','Side, left'],['back','Back'],['side-right','Side, right'],['top','Top']];
+const rail=document.getElementById('rail');
+rail.innerHTML=views.map(([f,l],i)=>`<figure><img src="img/${f}.jpg" alt="Beanie, ${l.toLowerCase()} view" loading="lazy"><figcaption><b>${l}</b><span>0${i+1} / 05</span></figcaption></figure>`).join('');
+const step=d=>{const w=rail.firstElementChild.getBoundingClientRect().width+10;rail.scrollBy({left:d*w,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+const cws=[['lavender','Lavender'],['cobalt-black','Cobalt / black'],['black-gold','Black / gold'],['red-black','Red / black'],['black-green','Black / green'],['navy-gold','Navy / gold']];
+document.getElementById('grid').innerHTML=cws.map(([f,n])=>`<figure><img src="img/cw-${f}.jpg" alt="CELAT slouchy beanie, ${n.replace(' / ',' and ').toLowerCase()} colourway" loading="lazy"><figcaption><b>${n}</b><span>Coming soon</span></figcaption></figure>`).join('');
+
+const care=[
+ ['Hand wash cold','<path d="M4 9h22l-3 14H7z"/><path d="M8 14c2 2 4-2 6 0s4-2 6 0 4-2 4 0"/>'],
+ ['Do not bleach','<path d="M15 4 3 25h24z"/><path d="M5 5l20 20M25 5 5 25"/>'],
+ ['Lay flat to dry','<rect x="4" y="4" width="22" height="22" rx="2"/><path d="M9 15h12"/>'],
+ ['Do not iron','<path d="M5 22h20l-2-8H11c-4 0-6 4-6 8zM11 14l1-4h9"/><path d="M5 6l20 20M25 6 5 26"/>'],
+ ['Do not dry clean','<circle cx="15" cy="15" r="10"/><path d="M7 7l16 16M23 7 7 23"/>']];
+document.getElementById('care').innerHTML=care.map(([t,p])=>`<li><svg viewBox="0 0 30 30" aria-hidden="true">${p}</svg>${t}</li>`).join('');
+
+}
+</script>
+<script src="https://f.convertkit.com/ckjs/ck.5.js"></script>
+</body>
+</html>
